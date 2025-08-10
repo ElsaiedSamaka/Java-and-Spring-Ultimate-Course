@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-Springboot101Application<springboot101>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.laurentiuspilca.springboot101.Springboot101Application",
+      "projectName": "springboot101",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

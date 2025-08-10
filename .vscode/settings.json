@@ -1,0 +1,9 @@
+{
+  "java.errors.incompleteClasspath.severity": "warning",
+  "java.configuration.checkProjectSettingsExclusions": false,
+  "java.referencesCodeLens.enabled": true,
+  "java.format.enabled": true,
+  "java.format.settings.url": "./eclipse-java-formatter.xml", // Optional: custom formatter
+  "java.codeGeneration.generateComments": true,
+  "java.compile.nullAnalysis.mode": "automatic"
+}

@@ -1,0 +1,139 @@
+package org.example.persistence;
+
+import com.zaxxer.hikari.HikariDataSource;
+import jakarta.persistence.SharedCacheMode;
+import jakarta.persistence.ValidationMode;
+import jakarta.persistence.spi.ClassTransformer;
+import jakarta.persistence.spi.PersistenceUnitInfo;
+import jakarta.persistence.spi.PersistenceUnitTransactionType;
+
+import javax.sql.DataSource;
+import java.net.URL;
+import java.util.List;
+import java.util.Properties;
+
+public class CustomPersistenceUnitInfo implements PersistenceUnitInfo {
+
+    private final String puName;
+
+    public CustomPersistenceUnitInfo(String puName) {
+        this.puName = puName;
+    }
+
+    @Override
+    public String getPersistenceUnitName() {
+        return puName;
+    }
+
+    @Override
+    public String getPersistenceProviderClassName() {
+        return "org.hibernate.jpa.HibernatePersistenceProvider";
+    }
+
+    @Override
+    public PersistenceUnitTransactionType getTransactionType() {
+        return PersistenceUnitTransactionType.RESOURCE_LOCAL;
+    }
+
+    @Override
+    public DataSource getJtaDataSource() {
+        HikariDataSource dataSource = new HikariDataSource();
+
+        dataSource.setJdbcUrl("jdbc:mysql://localhost:3306/mydb");
+        dataSource.setUsername("root");
+        dataSource.setPassword("my-secret-pw");
+
+        return dataSource;
+    }
+
+    @Override
+    public List<String> getManagedClassNames() {
+        return List.of("org.example.entities.Course", "org.example.entities.Student",
+                "org.example.entities.Enrollment");
+    }
+
+    @Override
+    public DataSource getNonJtaDataSource() {
+        return null;
+    }
+
+    @Override
+    public List<String> getMappingFileNames() {
+        return null;
+    }
+
+    @Override
+    public List<URL> getJarFileUrls() {
+        return null;
+    }
+
+    @Override
+    public URL getPersistenceUnitRootUrl() {
+        return null;
+    }
+
+    @Override
+    public boolean excludeUnlistedClasses() {
+        return false;
+    }
+
+    @Override
+    public SharedCacheMode getSharedCacheMode() {
+        return null;
+    }
+
+    @Override
+    public ValidationMode getValidationMode() {
+        return null;
+    }
+
+    @Override
+    public Properties getProperties() {
+        // WHY: Hibernate-specific configuration properties control behavior and
+        // performance
+        // WHEN: These are applied when the SessionFactory is created
+        Properties props = new Properties();
+
+        // WHY: "create" drops and recreates tables on each run - useful for
+        // development/testing
+        // WHEN: Use "create" for development, "update" for minor schema changes,
+        // "validate" for production
+        // ALTERNATIVES: "none" does nothing - use in production with proper database
+        // migrations
+        props.setProperty("hibernate.hbm2ddl.auto", "create");
+
+        // WHY: Specifies the SQL dialect for MySQL database - enables database-specific
+        // optimizations
+        // WHEN: Always specify the correct dialect for your database for optimal SQL
+        // generation
+        props.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
+
+        // WHY: Development settings to see what SQL is being generated
+        // WHEN: Enable during development for debugging, disable in production for
+        // performance
+        props.setProperty("hibernate.show_sql", "true");
+        props.setProperty("hibernate.format_sql", "true");
+
+        return props;
+    }
+
+    @Override
+    public String getPersistenceXMLSchemaVersion() {
+        return null;
+    }
+
+    @Override
+    public ClassLoader getClassLoader() {
+        return null;
+    }
+
+    @Override
+    public void addTransformer(ClassTransformer classTransformer) {
+
+    }
+
+    @Override
+    public ClassLoader getNewTempClassLoader() {
+        return null;
+    }
+}

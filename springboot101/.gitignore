@@ -1,0 +1,32 @@
+# Maven documentation and build artifacts
+HELP.md
+target/                    # Maven build output directory
+!.mvn/wrapper/maven-wrapper.jar  # Keep Maven wrapper jar (!) means don't ignore
+!**/src/main/**           # Keep all source code in main
+!**/src/test/**           # Keep all test code
+
+### STS (Spring Tool Suite) ###
+.apt_generated            # Auto-generated annotation processing files
+.classpath               # Eclipse classpath configuration
+.factorypath             # Eclipse factory path configuration
+.project                 # Eclipse project configuration
+.settings                # Eclipse settings directory
+.springBeans             # Spring IDE bean configuration
+.sts4-cache              # STS4 cache directory
+
+### IntelliJ IDEA ###
+.idea                    # IntelliJ IDEA project settings directory
+*.iws                    # IntelliJ workspace file
+*.iml                    # IntelliJ module file
+*.ipr                    # IntelliJ project file
+
+### NetBeans ###
+/nbproject/private/      # NetBeans private project files
+/nbbuild/               # NetBeans build directory
+/dist/                  # NetBeans distribution directory
+/nbdist/                # NetBeans distribution directory
+/.nb-gradle/            # NetBeans Gradle cache
+build/                  # General build directory
+
+### VS Code ###
+.vscode/                # Visual Studio Code settings directory
